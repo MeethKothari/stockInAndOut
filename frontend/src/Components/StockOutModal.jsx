@@ -28,7 +28,7 @@ const StockOutModal = ({ selectedStock, setSelectedStock, outQty, setOutQty, sto
             
             setStocks((prevStocks) =>
                 prevStocks.map((item) =>
-                    item.id === selectedStock.id
+                    item._id === selectedStock._id
                         ? { ...item, quantity: item.quantity - qtyToRemove }
                         : item
                 )

@@ -102,12 +102,12 @@ const removeStock = async(req, res) => {
         checkInDB.movements.push({
             type: 'OUT',
             quantity: qntToRemove,
-            // billRef
         });
 
         await checkInDB.save();
         return res.status(200).send({
-            message: "Stock removed from Inventory"
+            message: "Stock removed from Inventory",
+            stock: checkInDB,
         });
     } catch (error) {
         return res.status(500).json({
