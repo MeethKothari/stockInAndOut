@@ -8,9 +8,27 @@ const stockRoutes = require("./routes/stockRoutes");
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors({
-    origin: process.env.CLIENT_URL || ['http://localhost:5173', 'https://stock-in-and-out-cxsq.vercel.app/'],
-}));
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://stock-in-and-out.vercel.app',
+  'https://stock-in-and-out-cxsq.vercel.app',
+];
+
+app.use(
+    cors({
+        origin: function (origin, callback) {
+        //Allow requests with no origin (like Postman or curl)
+        if (!origin) return callback(null, true);
+
+        if (allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        return callback(new Error(`Not allowed by CORS: ${origin}`));
+    },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+  })
+);
 app.use(express.json());
 
 // apis
