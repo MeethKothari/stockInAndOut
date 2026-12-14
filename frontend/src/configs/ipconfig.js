@@ -1,3 +1,4 @@
-const API_URL = `http://localhost:5000/api/v1`
+// const API_URL = `http://localhost:5000/api/v1` // local testing
+const API_URL = `https://stockinandout.onrender.com`
 
 export default API_URL;
