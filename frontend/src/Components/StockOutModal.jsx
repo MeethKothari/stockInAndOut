@@ -1,12 +1,14 @@
+import { useState } from 'react';
 import API_URL from '../configs/ipconfig';
 import { enqueueSnackbar } from 'notistack';
 
 const StockOutModal = ({ selectedStock, setSelectedStock, outQty, setOutQty, stocks, setStocks }) => {
+    const [submitting, setSubmitting] = useState(false);
 
     // Handle Stock Out submission
     const handleStockOutSubmit = async(e) => {
-
         e.preventDefault();
+        setSubmitting(true)
         const qtyToRemove = Number(outQty);
 
         if (!qtyToRemove || qtyToRemove <= 0 || qtyToRemove > selectedStock.quantity) {
@@ -33,6 +35,7 @@ const StockOutModal = ({ selectedStock, setSelectedStock, outQty, setOutQty, sto
                         : item
                 )
             );
+            setSubmitting(true)
     
             // Show snackbar, Reset and close modal
             enqueueSnackbar(
@@ -48,7 +51,7 @@ const StockOutModal = ({ selectedStock, setSelectedStock, outQty, setOutQty, sto
                 { variant: 'error' })
         }
         finally {
-            // setSubmitting(false);
+            setSubmitting(false);
             console.log('done')
         }
     };
@@ -94,10 +97,11 @@ const StockOutModal = ({ selectedStock, setSelectedStock, outQty, setOutQty, sto
                             Cancel
                         </button>
                         <button
+                            disabled={submitting}
                             type="submit"
-                            className="w-1/2 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-lg shadow-rose-600/20 transition cursor-pointer"
+                            className="w-1/2 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:bg-rose-500 text-white font-semibold text-sm shadow-lg shadow-rose-600/20 transition cursor-pointer disabled:cursor-not-allowed"
                         >
-                            Confirm Out
+                            {submitting === true ? 'Submitting...' : 'Confirm Out'}
                         </button>
                     </div>
                 </form>
