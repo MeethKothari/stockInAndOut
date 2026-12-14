@@ -69,13 +69,13 @@ const Form = () => {
         <div className="min-h-screen w-full bg-slate-100/80 flex flex-col items-center justify-center px-4 py-10">
             <div className="w-full max-w-lg">
                 {/* Top Bar */}
-                <div className="mb-5 flex items-center justify-between gap-4">
+                <div className="mb-5 flex items-center justify-between flex-col sm:flex-row gap-4">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
                             <span className="text-lg">📦</span>
                         </div>
                         <div>
-                            <h1 className="text-lg font-bold text-slate-900 leading-tight">
+                            <h1 className="md:text-lg text-md font-bold text-slate-900 leading-tight">
                                 Stock Inward Entry
                             </h1>
                             <p className="text-xs text-slate-500">
@@ -87,7 +87,7 @@ const Form = () => {
                     <button
                         type="button"
                         onClick={() => navigate('/')}
-                        className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium text-xs shadow-xs transition cursor-pointer shrink-0"
+                        className="px-3.5 py-2 rounded-xl bg-green-500 hover:bg-green-600 border border-slate-200 font-medium text-xs shadow-xs transition cursor-pointer shrink-0 sm:w-fit w-full"
                     >
                         ← View Stock Table
                     </button>

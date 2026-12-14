@@ -28,7 +28,7 @@ const StockTable = () => {
 
     // Filter stocks by name or bill reference
     const filteredStocks = stocks.filter((item) =>
-        item.name.toLowerCase().includes(searchTerm.toLowerCase()) || item.billRef.toLowerCase().includes(searchTerm.toLowerCase())
+        item.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
     // Helper function for transforming date
@@ -51,7 +51,7 @@ const StockTable = () => {
                             <span className="text-2xl">📦</span>
                         </div>
                         <div>
-                            <h1 className="text-2xl font-bold text-slate-800">Godown Inventory</h1>
+                            <h1 className="sm:text-2xl text-xl font-bold text-slate-800">Godown Inventory</h1>
                             <p className="text-sm text-slate-500 mt-0.5">
                                 Current stock levels & outward dispatch
                             </p>
@@ -72,9 +72,9 @@ const StockTable = () => {
                     <button
                         onClick={() => navigate('/form')}
                         type="submit" 
-                        className="px-2 lg:w-1/2 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-800 text-white font-semibold text-sm shadow-lg shadow-rose-600/20 transition cursor-pointer"
+                        className="px-2 lg:w-1/2 py-3 rounded-xl bg-green-500 hover:bg-green-600 font-semibold sm:text-sm text-xs shadow-lg shadow-rose-600/20 transition cursor-pointer"
                     >
-                        Add Stock in the Godown/Warehouse
+                        ← Add Stock in the Godown/Warehouse
                     </button>
                 </div>
 
@@ -95,20 +95,19 @@ const StockTable = () => {
                                 {filteredStocks.length > 0 ? (
                                     filteredStocks.map((stock) => {
                                         const isOutOfStock = stock.quantity === 0;
-                                        const isLowStock = stock.quantity > 0 && stock.quantity <= 20;
 
                                         return (
                                             <tr
                                                 key={stock.id}
                                                 className="hover:bg-slate-50/70 transition-colors"
                                             >
-                                                <td className="py-4 px-6 font-medium text-slate-800">
+                                                <td className="py-4 px-6 font-medium text-slate-800 max-w-40 whitespace-normal break-words">
                                                     {stock.name}
                                                 </td>
                                                 <td className="py-4 px-6 text-slate-500">
                                                     {transformDate(stock.movements[0].createdAt)}
                                                 </td>
-                                                <td className="py-4 px-6">
+                                                <td className="py-4 px-6 whitespace-nowrap">
                                                     <span className="font-bold text-slate-800">
                                                         {stock.quantity}
                                                     </span>{' '}
@@ -118,15 +117,11 @@ const StockTable = () => {
                                                 </td>
                                                 <td className="py-4 px-6">
                                                     {isOutOfStock ? (
-                                                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-600">
+                                                        <span className="inline-flex items-center px-2.5 py-1 rounded-full whitespace-nowrap md:text-xs text-[10px] font-medium bg-red-50 text-red-600">
                                                             Out of Stock
                                                         </span>
-                                                    ) : isLowStock ? (
-                                                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-600">
-                                                            Low Stock
-                                                        </span>
                                                     ) : (
-                                                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-600">
+                                                        <span className="inline-flex items-center px-2.5 py-1 rounded-full whitespace-nowrap md:text-xs text-[10px] font-medium bg-emerald-50 text-emerald-600">
                                                             In Stock
                                                         </span>
                                                     )}
@@ -138,7 +133,7 @@ const StockTable = () => {
                                                             setOutQty('');
                                                         }}
                                                         disabled={isOutOfStock}
-                                                        className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${isOutOfStock
+                                                        className={`px-3.5 py-2 rounded-xl whitespace-nowrap md:text-xs text-[10px] font-semibold transition-all ${isOutOfStock
                                                                 ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
                                                                 : 'bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white active:scale-[0.98] cursor-pointer'
                                                             }`}
